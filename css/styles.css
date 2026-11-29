@@ -413,7 +413,7 @@ details[open] summary:after { transform: rotate(45deg); }
    ========================================================================== */
 @media (max-width: 768px) {
   body {
-    padding-bottom: 88px;
+    padding-bottom: 98px;
   }
 
   .hero {
@@ -464,7 +464,7 @@ details[open] summary:after { transform: rotate(45deg); }
     margin: 10px 0;
   }
 
-  /* Barra fija inferior real con precio tachado */
+/* Barra fija inferior más legible y con buen área táctil */
   .copy .footer {
     position: fixed;
     left: 0;
@@ -474,21 +474,22 @@ details[open] summary:after { transform: rotate(45deg); }
     margin: 0;
     padding: 0;
     padding-bottom: env(safe-area-inset-bottom);
+    min-height: 62px;
     background: var(--white);
     border-top: 1px solid var(--ink);
     display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
+    grid-template-columns: 1.15fr 0.85fr;
     align-items: stretch;
-    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.1);
   }
 
   .copy .footer .access {
     border: 0;
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: 1.05fr 0.95fr;
   }
 
   .copy .footer .item {
-    padding: 7px 10px;
+    padding: 8px 11px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -509,30 +510,37 @@ details[open] summary:after { transform: rotate(45deg); }
 
   .copy .footer .original-price {
     display: block;
-    font-size: 9px;
-    line-height: 1;
+    font-size: 10.5px;
+    line-height: 1.1;
   }
 
   .copy .footer .smak-price {
     align-items: flex-start;
-    font-size: 14px;
+    font-size: 15.5px;
     line-height: 1.1;
   }
 
+  .copy .footer .availability-line {
+    gap: 6px;
+  }
+
   .copy .footer .availability-line strong {
-    font-size: 18px;
+    font-size: 22px;
+    line-height: 1;
   }
 
   .copy .footer .availability-line span {
-    font-size: 7px;
+    font-size: 9px;
+    letter-spacing: .06em;
   }
 
   .copy .footer .buy {
     border: 0;
     border-left: 1px solid var(--ink);
-    padding: 10px;
-    font-size: 8.5px;
+    padding: 12px 14px;
+    font-size: 10.5px;
+    letter-spacing: .13em;
     justify-content: center;
-    gap: 6px;
+    gap: 8px;
   }
 }
