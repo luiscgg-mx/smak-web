@@ -1,29 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SMAK. Selección gastronómica: Zapote Negro.">
-<title>SMAK. Drop 015 | Zapote Negro</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMAK. Drop 015 | Zapote Negro</title>
+  <meta name="description" content="SMAK. Selección gastronómica: Zapote Negro. Edición limitada, reserva tu acceso antes de que se agoten las plazas.">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smak-web.vercel.app/">
+  <meta property="og:title" content="SMAK. — Drop 015 | Zapote Negro">
+  <meta property="og:description" content="Edición limitada. Reserva tu acceso antes de que se agoten las plazas.">
+  <meta property="og:image" content="https://smak-web.vercel.app/assets/images/og-cover.jpg">
 
-<!-- Meta Etiquetas Básicas de SEO -->
-<title>SMAK. — Drop 015</title>
-<meta name="description" content="Edición limitada. Accesos exclusivos al Drop 015 de SMAK.">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<!-- Open Graph / Facebook / WhatsApp -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://luiscgg-mx.github.io/smak-web/">
-<meta property="og:title" content="SMAK. — Drop 015">
-<meta property="og:description" content="Edición limitada. Reserva tu acceso antes de que se agoten las plazas.">
-<meta property="og:image" content="https://luiscgg-mx.github.io/smak-web/assets/images/og-cover.jpg">
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-<link rel="stylesheet" href="css/styles.css">
 
 <body>
 
@@ -136,7 +130,8 @@
             </div>
           </details>
         </div>
-        <a class="chapter-cta" href="#newsletter">Comprar acceso <span>→</span></a>
+        <!-- Un solo botón unificado con estilo chapter-cta y control de inventario .buy -->
+        <a class="chapter-cta buy" href="https://buy.stripe.com/test_9B6bJ124w7iw1ka3vH00000" target="_blank" rel="noopener noreferrer">Comprar acceso <span>→</span></a>
       </aside>
     </div>
   </section>
@@ -196,7 +191,6 @@
             <label for="email" class="visually-hidden">Correo electrónico</label>
             <input id="email" name="email" type="email" placeholder="Tu correo electrónico" required>
             <button type="submit">Suscribirme →</button>
-            
           </form>
           <div id="form-feedback" class="form-feedback"></div>
         </div>
@@ -204,7 +198,7 @@
 
     </div>
 
-    <!-- CierreCatchy & Firma -->
+    <!-- Cierre Catchy & Firma -->
     <footer class="compact-closing">
       <p>Menos ruido.<br>Más identidad.</p>
       <div class="signature">SMAK<span class="dot">.</span></div>
@@ -212,43 +206,8 @@
   </section>
 </main>
 
+<!-- Único controlador JS limpio -->
 <script src="js/main.js"></script>
-
-<script>
-  document.addEventListener('DOMContentLoaded', async () => {
-    const PRODUCT_ID = 'prod_VY8qnaVz1Yz2c1'; // Reemplaza por tu prod_... de Stripe
-    const TOTAL_LIMIT = 60; // El límite total de accesos para este drop
-
-    const buyButton = document.querySelector('.buy'); // Asegúrate de que tu botón de compra tenga la clase 'buy'
-    const statusText = document.getElementById('drop-status'); // Opcional: un span para mostrar "Quedan X lugares"
-
-    try {
-      const response = await fetch(`/api/check-availability?product_id=${PRODUCT_ID}&limit=${TOTAL_LIMIT}`);
-      const data = await response.json();
-
-      if (data.isAvailable) {
-        if (statusText) {
-          statusText.textContent = `● QUEDAN ${data.remaining} ACCESOS`;
-        }
-      } else {
-        // Si ya se vendieron todos
-        if (buyButton) {
-          buyButton.textContent = 'SOLD OUT — AGOTADO';
-          buyButton.removeAttribute('href');
-          buyButton.style.opacity = '0.5';
-          buyButton.style.cursor = 'not-allowed';
-          buyButton.style.pointerEvents = 'none';
-        }
-        if (statusText) {
-          statusText.textContent = '● DROP AGOTADO';
-          statusText.style.color = '#EF4444'; // Rojo
-        }
-      }
-    } catch (error) {
-      console.error('No se pudo verificar la disponibilidad:', error);
-    }
-  });
-</script>
 
 </body>
 </html>
